@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>TempoVivo – Calcule sua idade em meses, dias, horas e segundos</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" referrerpolicy="no-referrer" crossorigin="anonymous">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/tema.js"></script>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#home"><i></i>TempoVivo</a>
+  <div class="right">
+    <nav><span id="pill"></span><a href="#home" data-p="home">Início</a><a href="#dicas" data-p="dicas">Dicas</a><a href="#sobre" data-p="sobre">Sobre</a></nav>
+    <button class="tg" id="tg" aria-label="Alternar tema">◐</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page" id="p-home">
+  <h1 class="rv">Quanto tempo você já <span>viveu?</span></h1>
+  <p class="lead rv" style="--i:1">Converse com <span data-ag="a">a Vivi</span>, conte quando você nasceu e veja sua idade em meses, semanas, dias, horas e até segundos, ao vivo.</p>
+
+  <div class="grid">
+    <div class="card chat rv" style="--i:2">
+      <div class="who"><i></i><div><span data-ag="n">Vivi</span><small data-ag="sub">sua guia do tempo</small></div><button class="clr" id="clr" title="Apagar a conversa e recomeçar">Limpar</button></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="qr"></div>
+      <div class="bar"><input id="in" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Digite aqui…"><button class="btn" id="send">Enviar</button></div>
+      <div class="cnt" id="cnt" aria-live="polite"></div>
+    </div>
+    <div class="card dial rv" style="--i:3">
+      <div class="ring">
+        <svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d5afe"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient></defs>
+        <circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" id="pg" cx="60" cy="60" r="52"/></svg>
+        <div class="mid"><b id="rb">?</b><small id="rs">dias até seu próximo aniversário</small></div>
+      </div>
+      <p class="sub" id="rt">Conte sua data de nascimento para a contagem começar.</p>
+    </div>
+  </div>
+
+  <div id="res">
+    <p class="sub" id="sw" style="margin:0 0 4px"></p>
+    <p class="big" id="sum"></p>
+    <p class="sub" style="margin:0">Os números abaixo mudam a cada segundo.</p>
+    <div class="stats" id="st"></div>
+    <div class="stats" id="fx"></div>
+  </div>
+</section>
+
+<section class="page" id="p-dicas">
+  <h1 class="rv">Dicas e <span>curiosidades</span></h1>
+  <p class="lead rv" style="--i:1">Aprenda a usar tudo no TempoVivo e descubra alguns números curiosos sobre o tempo.</p>
+  <div class="about">
+    <div class="card rv" style="--i:2"><h2>Como aproveitar o site</h2><div class="faq">
+      <details><summary>Quais são os comandos do chat?</summary><p>Digite <code>/limpar</code> para apagar a conversa e recomeçar, <code>/ajuda</code> para ver a lista, <code>/dicas</code> para abrir esta página e <code>/sobre</code> para a página Sobre. O botão Limpar, ao lado <span data-ag="de">da Vivi</span>, faz o mesmo que <code>/limpar</code>.</p></details>
+      <details><summary>Como calcular a idade de outra pessoa?</summary><p>Pergunte algo como “e a da minha mãe?”. Funciona com pai, mãe, avó, amigo, conhecido, namorado, marido, esposa e outros parentes e pessoas próximas. Também dá para usar um nome, como “idade do João”. Se citar várias pessoas, o chat pede para escolher uma de cada vez. <span data-ag="A">A Vivi</span> confirma se você quer mesmo calcular outra idade e pede a nova data de nascimento. Para voltar, toque em “Voltar à minha idade”.</p></details>
+      <details><summary>O seletor de data está difícil de usar?</summary><p>Você pode digitar a data assim: 25/12/1990, e enviar.</p></details>
+      <details><summary>E se eu nasci em 29 de fevereiro?</summary><p>Sem problema! Nos anos comuns, o aniversário é comemorado em 1º de março, e o site avisa isso. Pergunte “anos bissextos” no chat para ver quantos 29 de fevereiro já passaram e qual é o próximo ano bissexto.</p></details>
+      <details><summary>Por que os números mudam sozinhos?</summary><p>Os totais de meses, semanas, dias, horas, minutos e segundos são recalculados a cada segundo, com base no relógio do seu aparelho.</p></details>
+      <details><summary>Como deixar o site mais leve?</summary><p>O site já pausa as animações enquanto você rola. Em aparelhos simples, ative a opção de reduzir movimento nas configurações de acessibilidade: o TempoVivo respeita isso.</p></details>
+    </div></div>
+    <div class="card rv" style="--i:3"><h2>Curiosidades do tempo</h2><div class="stats">
+      <div class="t f"><b>11,6 dias</b><span>dura 1 milhão de segundos</span></div>
+      <div class="t f"><b>31,7 anos</b><span>dura 1 bilhão de segundos</span></div>
+      <div class="t f"><b>365,25 dias</b><span>média de um ano, por isso existe o ano bissexto</span></div>
+      <div class="t f"><b>52,18</b><span>semanas em um ano</span></div>
+      <div class="t f"><b>8.766 horas</b><span>em um ano médio</span></div>
+      <div class="t f"><b>525.960</b><span>minutos em um ano médio</span></div>
+    </div></div>
+    <div class="card rv" style="--i:4"><h2>Seus marcos</h2><p class="sub" style="margin:0">Datas redondas na sua vida, calculadas pela sua data de nascimento.</p><div class="stats" id="mc"></div></div>
+  </div>
+</section>
+
+<section class="page" id="p-sobre">
+  <h1 class="rv">Sobre o <span>TempoVivo</span></h1>
+  <p class="lead rv" style="--i:1">Um site simples que transforma sua data de nascimento em números que dão para sentir.</p>
+  <div class="about">
+    <div class="card rv" style="--i:2"><h2>O que o site faz</h2><p>Você conversa com <span data-ag="a">a Vivi</span>, informa seu nome e sua data de nascimento, e o site calcula quanto tempo você já viveu: anos, meses e dias, além do total em meses, semanas, dias, horas, minutos e segundos. Os valores atualizam sozinhos a cada segundo.</p><p>Depois você pode continuar o papo: pergunte sobre o próximo aniversário, o signo, o dia da semana em que nasceu, os batimentos do coração e mais. Pode digitar ou tocar nas sugestões.</p></div>
+    <div class="two">
+      <div class="card rv" style="--i:3"><h2>Como é calculado</h2><p>Anos, meses e dias: diferença de calendário entre a data de nascimento e hoje.</p><p>Semanas: <code>dias ÷ 7</code></p><p>Horas: <code>dias × 24</code></p><p>Anos bissextos: o calendário real é usado, então os dias 29 de fevereiro já entram na conta.</p><p>Minutos e segundos: contados a partir da meia-noite do dia em que você nasceu, no fuso do seu aparelho.</p></div>
+      <div class="card rv" style="--i:4"><h2>Estimativas e privacidade</h2><p>Batimentos (cerca de 70 por minuto) e tempo de sono (cerca de um terço da vida) são médias aproximadas, não medições.</p><p>Tudo acontece no seu navegador. Seu nome e sua data não são enviados nem guardados em lugar nenhum. O navegador só lembra o tema e o guia que você escolheu.</p><p>O chat também limita o tamanho do que você digita, remove caracteres estranhos e nunca executa o que você escreve como código.</p></div>
+    </div>
+    <div class="card credit rv" style="--i:5"><i>⏳</i><div><h2 style="margin:0">Créditos</h2><p style="margin:4px 0 0;color:var(--tx)">Código criado por <b>Pablo Santos</b> com ajuda do <b>Claude</b>.</p></div></div>
+  </div>
+</section>
+</main>
+<section class="card agent" aria-labelledby="agt"><h2 id="agt">Quem conversa com você?</h2><p class="sub" style="margin:0">Troque de guia quando quiser. A mudança é na hora e a conversa recomeça com o novo guia, que pergunta seu nome de novo.</p>
+<div class="pick" id="pick"><button class="opt" data-k="vivi" aria-pressed="true"><i></i><span>Vivi<small>sua guia do tempo</small></span></button><button class="opt mk" data-k="mike" aria-pressed="false"><i></i><span>Mike<small>seu guia do tempo</small></span></button></div></section>
+</div>
+<footer>Criado por <b>Pablo Santos</b> com ajuda do <b>Claude</b></footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
