@@ -27,6 +27,12 @@ mike:{n:'Mike',a:'o Mike',A:'O Mike',de:'do Mike',ao:'ao Mike',sub:'seu guia do 
  unk:'Essa eu não peguei, mas tenho outras pra te mostrar. Dá uma olhada:',help:'Dá pra falar de aniversário, signo, batimentos, sono, marcos e das suas horas, dias ou semanas vividos. Também tiro dúvidas sobre o site. Manda <b>/ajuda</b> pra ver os comandos.',
  oops:'Eita, travei aqui! Quer recomeçar?',slow:'Segura aí, vai com calma!',back:n=>`Voltamos pro seu cálculo, ${n}!`,
  plural:'Eu calculo uma pessoa por vez, beleza? Fala qual delas, tipo “a do meu pai”.',leap29:'Eita, 29 de fevereiro! Dia raro demais. Em ano comum o aniversário cai em 1º de março.'}}};
+const hello=()=>{const h=new Date().getHours();return h>=5&&h<12?'Bom dia!':h>=12&&h<18?'Boa tarde!':'Boa noite!'};
+/* frases que passam devagar embaixo do contador */
+const MUSE=['Cada um desses segundos foi seu.','Os números crescem enquanto você lê esta frase.','Não é sobre quanto tempo passou, e sim sobre o que vem agora.','Que tal mandar para alguém especial descobrir a idade também?','Tem uma história inteira dentro desses números.'];
+let museI=0,museT=0;
+function muse(){const el=$('muse');clearInterval(museT);el.textContent=MUSE[museI%MUSE.length];
+  museT=setInterval(()=>{if(document.hidden)return;el.classList.add('fade');setTimeout(()=>{museI++;el.textContent=MUSE[museI%MUSE.length];el.classList.remove('fade')},600)},9000)}
 const PH=()=>'Pergunte algo '+AG[S.ag].ao+'…';
 const P=()=>AG[S.ag].p;
 function applyAg(){const A=AG[S.ag];document.body.dataset.agent=S.ag;document.querySelectorAll('[data-ag]').forEach(e=>{e.textContent=A[e.dataset.ag]||''});if(S.step===2)$('in').placeholder=PH()}
@@ -96,7 +102,7 @@ function reveal0(){if(!S.b)return;stopTick();const id=S.anim,r=$('res');r.hidden
   $('fx').innerHTML=[['Signo',zodiac(S.b)],['Nasceu numa',S.b.toLocaleDateString('pt-BR',{weekday:'long'})],['Batimentos estimados','~'+comp(ms/6e4*70)],['Tempo dormindo (média)','~'+slp(ms)],
     ['Luas cheias vistas','~'+nf(Math.floor(ms/(29.530589*DAY)))],['Voltas ao redor do Sol',nf(a.y)],['Ano de nascimento',by+(isLeap(by)?' (bissexto)':' (comum)')],['Dias 29/02 vividos',nf(leapDays(S.b))]]
     .map((f,i)=>`<div class="t f tilt rv" style="--i:${i}"><b>${esc(f[1])}</b><span>${f[0]}</span></div>`).join('');
-  marcos();FX.observe(r)}
+  marcos();muse();FX.observe(r)}
 function marcos(){const b=S.b,t=sod(new Date()),y=b.getFullYear(),mo=b.getMonth(),dd=b.getDate();
   const K=[['1 milhão de minutos',new Date(+b+1e6*6e4)],['10.000 dias',new Date(y,mo,dd+1e4)],['1.000 semanas',new Date(y,mo,dd+7e3)],['100.000 horas',new Date(+b+1e5*36e5)],
     ['500 meses',addM(b,500)],['1 bilhão de segundos',new Date(+b+1e12)],['20.000 dias',new Date(y,mo,dd+2e4)],['30.000 dias',new Date(y,mo,dd+3e4)]];
@@ -162,9 +168,9 @@ function chips(list){const g=gen;q=q.then(()=>{if(g!==gen)return;list=list.map(c
 $('qr').onclick=e=>{const b=e.target.closest('.chip');if(b)say(b.textContent)};
 const MENU=['Ver meus números','Próximo aniversário','Signo','Dia em que nasci','Batimentos','Marcos','Anos bissextos','Outra pessoa','Recomeçar'];
 
-function start(){S.step=0;S.name='';S.b=null;S.who=S.me=S.pend=S.nw=null;gen++;q=Promise.resolve();stopTick();M.innerHTML='';$('qr').innerHTML='';$('res').hidden=true;odoLen=-1;
+function start(){S.step=0;S.name='';S.b=null;S.who=S.me=S.pend=S.nw=null;gen++;q=Promise.resolve();stopTick();clearInterval(museT);M.innerHTML='';$('qr').innerHTML='';$('res').hidden=true;odoLen=-1;
   $('rb').textContent='?';$('rs').textContent='dias até o próximo aniversário';$('pg').style.strokeDashoffset=C;$('rt').textContent='Conte sua data de nascimento para a contagem começar.';
-  setIn('text','Seu nome… ou /ajuda');bot(AG[S.ag].hi+'. Vou te ajudar a descobrir quanto tempo você já viveu.');bot(P().name,900)}
+  setIn('text','Seu nome… ou /ajuda');bot(hello()+' '+AG[S.ag].hi.replace(/^(Oi|E aí)! /,'')+'. Vou te ajudar a descobrir quanto tempo você já viveu.');bot(P().name,900)}
 const LIM=()=>S.step===0?80:S.step===1?10:240;
 const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 function setIn(type,ph){const i=$('in');i.type=type;i.placeholder=ph;i.value='';i.maxLength=type==='date'?10:LIM();cnt();if(type==='date'){i.max=today();i.min='1900-01-01'}else{i.removeAttribute('max');i.removeAttribute('min')}}

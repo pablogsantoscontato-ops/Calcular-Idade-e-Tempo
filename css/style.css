@@ -292,6 +292,14 @@ h1{font-size:clamp(38px,5.6vw,68px)}
 .orb .cube i{border-radius:14px}
 .orb::after{content:'';position:absolute;left:18%;right:18%;bottom:2%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(124,140,255,.35),transparent);filter:blur(6px)}
 
+/* nota pessoal */
+.note{grid-column:1/-1;padding:34px 38px;background:var(--card-s)}
+.note p{color:var(--mu);font-size:16.5px;line-height:1.75;max-width:760px}
+.note .sign{margin-top:18px;font:600 34px/1 'Caveat',cursive;color:var(--tx);letter-spacing:0}
+.note .sign::before{content:'';display:block;width:42px;height:1px;margin-bottom:14px;background:var(--bd2)}
+.muse{margin:18px auto 0;max-width:520px;font-size:15px;color:var(--mu);font-style:italic;min-height:1.6em;transition:opacity .6s}
+.muse.fade{opacity:0}
+
 /* ---------- rodapé ---------- */
 footer{margin-top:20px;padding:44px 0 100px;color:var(--mu);font-size:14px;border-top:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1.2fr;gap:36px}
@@ -383,6 +391,7 @@ footer b{color:var(--tx);font-weight:600}
   .credit{grid-template-columns:1fr;text-align:center;padding:26px 20px;justify-items:center}
   .credit::before{background:radial-gradient(400px 200px at 50% 0,color-mix(in srgb,var(--a1) 12%,transparent),transparent 70%)}
   .ai{justify-content:center}
+  .note{padding:24px 20px}.note p{font-size:15.5px}
   .fab{right:14px;bottom:calc(88px + env(safe-area-inset-bottom));height:50px;padding:0 5px}
   .fab .lb{display:none}
   .modal{padding:0;align-items:end}

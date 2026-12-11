@@ -14,7 +14,7 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" referrerpolicy="no-referrer" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet" referrerpolicy="no-referrer" crossorigin="anonymous">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/tema.js"></script>
 </head>
@@ -99,6 +99,7 @@
       <p class="big" id="sum"></p>
       <div class="odo" id="odo" role="img" aria-label="segundos vividos"></div>
       <p class="cap">segundos vividos, e contando</p>
+      <p class="muse" id="muse"></p>
     </div>
     <h2 class="sec rv">Seu tempo em <span class="grad">cada unidade</span></h2>
     <div class="stats c3" id="st"></div>
@@ -158,7 +159,13 @@
     <div class="card tilt rv" data-tilt="5" style="--i:2"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></div><h2>Como é calculado</h2><ol class="steps"><li><b>Anos, meses e dias</b> pelo calendário real.</li><li><b>Semanas, dias e horas</b> pelo tempo total vivido.</li><li><b>Minutos e segundos</b> desde a meia-noite do nascimento.</li></ol></div>
     <div class="card tilt rv" data-tilt="5" style="--i:3"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg></div><h2>Feito à mão</h2><p class="sub">HTML, CSS e JavaScript puros, sem bibliotecas. O universo ao fundo é desenhado em 3D no próprio navegador, com até mil estrelas que se ajustam à potência do aparelho.</p></div>
     <div class="card tilt rv" data-tilt="5" style="--i:4"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="10" rx="1.5"/><rect x="15" y="8" width="6.5" height="12" rx="1.5"/><path d="M6 19h6"/></svg></div><h2>Em qualquer tela</h2><p class="sub">Celular, tablet ou computador: o layout se ajusta e o modo leve deixa tudo rápido em aparelhos simples.</p></div>
-    <div class="card credit tilt rv" data-tilt="3" style="--i:5">
+    <div class="card note rv" style="--i:5">
+      <p class="eyebrow" style="margin-bottom:16px"><i></i>Uma nota de quem fez</p>
+      <p>Oi! Eu sou o Pablo. A ideia do TempoVivo veio de uma pergunta simples: quanto tempo, de verdade, eu já vivi? Quando os números apareceram em dias, horas e segundos, a vida pareceu ao mesmo tempo maior e mais curta do que eu imaginava.</p>
+      <p>Fiz este site para que mais gente sinta a mesma coisa. Não é sobre contar o tempo que passou, e sim lembrar que cada segundo daqui para frente também é seu. Espero que você goste, e que mande para alguém que você ama descobrir a idade dela também.</p>
+      <p class="sign">Pablo Santos</p>
+    </div>
+    <div class="card credit tilt rv" data-tilt="3" style="--i:6">
       <div class="orb" aria-hidden="true"><span class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
       <div>
         <p class="eyebrow" style="margin-bottom:12px"><i></i>Créditos</p>
@@ -179,7 +186,7 @@
         <p>Sua idade em anos, meses, semanas, dias, horas e segundos, calculada no seu navegador e atualizada ao vivo.</p>
       </div>
       <div class="foot-col"><h3>Navegação</h3><nav aria-label="Rodapé"><a href="#inicio">Início</a><a href="#faq">Perguntas frequentes</a><a href="#sobre">Sobre</a></nav></div>
-      <div class="foot-col"><h3>Projeto</h3><p>Criado por <b>Pablo Santos</b>, com a ajuda do <b>Claude</b> (Anthropic) e de outras IAs.</p></div>
+      <div class="foot-col"><h3>Projeto</h3><p>Feito com carinho por <b>Pablo Santos</b>, com a ajuda do <b>Claude</b> (Anthropic) e de outras IAs.</p></div>
     </div>
     <div class="foot-bottom"><span>© <span id="yr">2026</span> TempoVivo. Todos os direitos reservados.</span><span>Nenhum dado pessoal sai do seu aparelho.</span></div>
   </div>
