@@ -12,21 +12,21 @@ const DAY=864e5,C=2*Math.PI*52;
 /* ---------- guias ---------- */
 const AG={
 vivi:{n:'Vivi',a:'a Vivi',A:'A Vivi',de:'da Vivi',ao:'à Vivi',sub:'sua guia do tempo',art:'uma assistente',other:'Mike',hi:'Oi! Eu sou <b>a Vivi</b>',
- p:{name:'Primeiro, como posso te chamar?',nice:n=>`Prazer, <b>${n}</b>! ✨`,askdate:'Agora me diz: qual é a sua data de nascimento? Pode usar o seletor ou digitar, tipo 25/12/1990.',
- done:(n,a)=>`Pronto, ${n}! Você tem <b>${a}</b>. Os números aí embaixo estão contando ao vivo 👇`,doneW:(V,a)=>`Pronto! ${V} tem <b>${a}</b>. Os números da tela já mudaram. 👇`,
- age:['Ainda tem muita estrada pela frente. 🚀','Muita coisa já aconteceu, e muito mais ainda vem. 🌟','Uma bela jornada até aqui. 🌅','Quanta história acumulada! 📖'],
- more:'Quer saber mais? Toque em uma sugestão ou escreva o que quiser.',keep:'Tudo bem, nada muda! Seguimos com o cálculo atual. 😉',thanks:n=>`Por nada${n?', '+n:''}! 😊 Fico feliz que tenha gostado.`,hi:n=>`Oi${n?', '+n:''}! O que você quer saber agora?`,
+ p:{name:'Primeiro, como posso te chamar?',nice:n=>`Prazer, <b>${n}</b>!`,askdate:'Agora me diz: qual é a sua data de nascimento? Pode usar o seletor ou digitar, tipo 25/12/1990.',
+ done:(n,a)=>`Pronto, ${n}! Você tem <b>${a}</b>. Os números aí embaixo estão contando ao vivo.`,doneW:(V,a)=>`Pronto! ${V} tem <b>${a}</b>. Os números da tela já mudaram.`,
+ age:['Ainda tem muita estrada pela frente.','Muita coisa já aconteceu, e muito mais ainda vem.','Uma bela jornada até aqui.','Quanta história acumulada!'],
+ more:'Quer saber mais? Toque em uma sugestão ou escreva o que quiser.',keep:'Tudo bem, nada muda! Seguimos com o cálculo atual.',thanks:n=>`Por nada${n?', '+n:''}! Fico feliz que tenha gostado.`,hi:n=>`Oi${n?', '+n:''}! O que você quer saber agora?`,
  unk:'Ainda não entendi essa, mas posso te contar outras coisas. Experimente uma sugestão:',help:'Posso falar do seu aniversário, signo, batimentos, sono, marcos e das suas horas, dias ou semanas vividos. Também respondo dúvidas sobre o site. Digite <b>/ajuda</b> para ver os comandos.',
- oops:'Opa, tropecei aqui! 😅 Quer recomeçar?',slow:'Calma, vamos mais devagar! 😅',back:n=>`Voltamos para o seu cálculo, ${n}! ✨`,
- plural:'Eu calculo uma pessoa de cada vez. 😊 Me diga qual delas, por exemplo “a do meu pai”.',leap29:'Que dia raro: 29 de fevereiro! 🍀 Nos anos comuns, o aniversário vira 1º de março.'}},
+ oops:'Opa, tropecei aqui! Quer recomeçar?',slow:'Calma, vamos mais devagar!',back:n=>`Voltamos para o seu cálculo, ${n}!`,
+ plural:'Eu calculo uma pessoa de cada vez. Me diga qual delas, por exemplo “a do meu pai”.',leap29:'Que dia raro: 29 de fevereiro! Nos anos comuns, o aniversário vira 1º de março.'}},
 mike:{n:'Mike',a:'o Mike',A:'O Mike',de:'do Mike',ao:'ao Mike',sub:'seu guia do tempo',art:'um assistente',other:'Vivi',hi:'E aí! Eu sou <b>o Mike</b>',
- p:{name:'Bora começar! Como posso te chamar?',nice:n=>`Fala, <b>${n}</b>! Curti o nome. 🤙`,askdate:'Agora manda aí: qual é a sua data de nascimento? Usa o seletor ou digita, tipo 25/12/1990.',
- done:(n,a)=>`Boa, ${n}! Você tem <b>${a}</b>. Olha os números aí embaixo, estão rodando ao vivo 👇`,doneW:(V,a)=>`Fechou! ${V} tem <b>${a}</b>. Os números da tela já mudaram. 👇`,
- age:['Ainda tem muita pista pela frente. 🚀','Já rolou muita coisa, e ainda vem mais. 🔥','Que trajetória até aqui! 🌅','Quanta história pra contar! 📖'],
- more:'Quer ver mais? Toca numa sugestão ou manda a sua pergunta.',keep:'Tranquilo, nada muda! Seguimos com o cálculo atual. 🤝',thanks:n=>`Tamo junto${n?', '+n:''}! 😄 Que bom que curtiu.`,hi:n=>`Fala${n?', '+n:''}! O que você quer saber agora?`,
+ p:{name:'Bora começar! Como posso te chamar?',nice:n=>`Fala, <b>${n}</b>! Curti o nome.`,askdate:'Agora manda aí: qual é a sua data de nascimento? Usa o seletor ou digita, tipo 25/12/1990.',
+ done:(n,a)=>`Boa, ${n}! Você tem <b>${a}</b>. Olha os números aí embaixo, estão rodando ao vivo.`,doneW:(V,a)=>`Fechou! ${V} tem <b>${a}</b>. Os números da tela já mudaram.`,
+ age:['Ainda tem muita pista pela frente.','Já rolou muita coisa, e ainda vem mais.','Que trajetória até aqui!','Quanta história pra contar!'],
+ more:'Quer ver mais? Toca numa sugestão ou manda a sua pergunta.',keep:'Tranquilo, nada muda! Seguimos com o cálculo atual.',thanks:n=>`Tamo junto${n?', '+n:''}! Que bom que curtiu.`,hi:n=>`Fala${n?', '+n:''}! O que você quer saber agora?`,
  unk:'Essa eu não peguei, mas tenho outras pra te mostrar. Dá uma olhada:',help:'Dá pra falar de aniversário, signo, batimentos, sono, marcos e das suas horas, dias ou semanas vividos. Também tiro dúvidas sobre o site. Manda <b>/ajuda</b> pra ver os comandos.',
- oops:'Eita, travei aqui! 😅 Quer recomeçar?',slow:'Segura aí, vai com calma! 😅',back:n=>`Voltamos pro seu cálculo, ${n}! 🔙`,
- plural:'Eu calculo uma pessoa por vez, beleza? Fala qual delas, tipo “a do meu pai”. 😉',leap29:'Eita, 29 de fevereiro! Dia raro demais. 🍀 Em ano comum o aniversário cai em 1º de março.'}}};
+ oops:'Eita, travei aqui! Quer recomeçar?',slow:'Segura aí, vai com calma!',back:n=>`Voltamos pro seu cálculo, ${n}!`,
+ plural:'Eu calculo uma pessoa por vez, beleza? Fala qual delas, tipo “a do meu pai”.',leap29:'Eita, 29 de fevereiro! Dia raro demais. Em ano comum o aniversário cai em 1º de março.'}}};
 const PH=()=>'Pergunte algo '+AG[S.ag].ao+'…';
 const P=()=>AG[S.ag].p;
 function applyAg(){const A=AG[S.ag];document.body.dataset.agent=S.ag;document.querySelectorAll('[data-ag]').forEach(e=>{e.textContent=A[e.dataset.ag]||''});if(S.step===2)$('in').placeholder=PH()}
@@ -51,17 +51,18 @@ function nextBd(){const t=sod(new Date()),b=S.b;let y=t.getFullYear(),nb=bdayIn(
   const last=bdayIn(y-1);return{nb,days:Math.round((nb-t)/DAY),p:(t-last)/(nb-last),age:y-b.getFullYear()}}
 const lnote=x=>S.b&&S.b.getMonth()===1&&S.b.getDate()===29&&x.nb.getMonth()!==1?' <small>(como a data é 29/02, nos anos comuns ela vira 1º de março)</small>':'';
 function lerr(t){let r=t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/),d,m,y;if(r){d=+r[1];m=+r[2];y=+r[3]}else if((r=t.match(/^(\d{4})-(\d{2})-(\d{2})$/))){y=+r[1];m=+r[2];d=+r[3]}else return '';
-  if(m===2&&d===29&&!isLeap(y))return `${y} não foi ano bissexto, então fevereiro teve só 28 dias. Confira a data! 📅`;
-  if(m<1||m>12)return 'O mês precisa estar entre 1 e 12. Confira a data! 📅';
-  if(d<1||d>new Date(y,m,0).getDate())return `Esse mês não tem dia ${d}. Confira a data! 📅`;return ''}
+  if(m===2&&d===29&&!isLeap(y))return `${y} não foi ano bissexto, então fevereiro teve só 28 dias. Confira a data!`;
+  if(m<1||m>12)return 'O mês precisa estar entre 1 e 12. Confira a data!';
+  if(d<1||d>new Date(y,m,0).getDate())return `Esse mês não tem dia ${d}. Confira a data!`;return ''}
 function parseDate(t){let y,m,d,r=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(r){y=+r[1];m=+r[2];d=+r[3]}else{r=t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);if(!r)return null;d=+r[1];m=+r[2];y=+r[3]}
   const dt=new Date(y,m-1,d);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d?dt:null}
 function zodiac(b){const k=(b.getMonth()+1)*100+b.getDate();
   return k>=1222||k<=119?'Capricórnio ♑':k<=218?'Aquário ♒':k<=320?'Peixes ♓':k<=419?'Áries ♈':k<=520?'Touro ♉':k<=620?'Gêmeos ♊':k<=722?'Câncer ♋':k<=822?'Leão ♌':k<=922?'Virgem ♍':k<=1022?'Libra ♎':k<=1121?'Escorpião ♏':'Sagitário ♐'}
 const comp=n=>n.toLocaleString('pt-BR',{notation:'compact',compactDisplay:'long',maximumFractionDigits:1});
-const long=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const prim=t=>t.replace(/(^|\s)1 de /,'$11º de ');
+const long=d=>prim(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
 const onDay=d=>{const w=d.toLocaleDateString('pt-BR',{weekday:'long'});return(/sábado|domingo/.test(w)?'no ':'na ')+long(d)};
-const dlong=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+const dlong=d=>prim(d.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}));
 const plural=(n,a,b)=>`${nf(n)} ${n===1?a:b}`;
 const agetxt=()=>{const a=ymd(S.b,new Date()),p=[];if(a.y)p.push(plural(a.y,'ano','anos'));if(a.m)p.push(plural(a.m,'mês','meses'));if(a.d)p.push(plural(a.d,'dia','dias'));if(!p.length)return 'menos de 1 dia';return p.length>1?p.slice(0,-1).join(', ')+' e '+p[p.length-1]:p[0]};
 const slp=ms=>{const d=ms/DAY/3;return d>=365?`${nf(d/365.25,1)} anos`:`${nf(Math.round(d))} ${Math.round(d)===1?'dia':'dias'}`};
@@ -88,9 +89,9 @@ function reveal0(){if(!S.b)return;stopTick();const id=S.anim,r=$('res');r.hidden
   const t0=performance.now(),o=$('odo');o.classList.add('fast');
   const f=n=>{if(id!==S.anim)return;const p=Math.min(1,(n-t0)/1400);paint(1-Math.pow(1-p,4));if(p<1)requestAnimationFrame(f);else{o.classList.remove('fast');tick()}};requestAnimationFrame(f);
   const x=nextBd(),ms=Date.now()-S.b,a=ymd(S.b,new Date());
-  $('rb').textContent=x.days===0?'🎂':nf(x.days);$('rs').textContent=x.days===0?'feliz aniversário!':(x.days===1?'dia até o próximo aniversário':'dias até o próximo aniversário');
+  $('rb').textContent=x.days===0?'Hoje':nf(x.days);$('rs').textContent=x.days===0?'feliz aniversário!':(x.days===1?'dia até o próximo aniversário':'dias até o próximo aniversário');
   $('pg').style.strokeDashoffset=C*(1-(Math.max(0,Math.min(1,x.days===0?1:x.p))||0));
-  const sj=S.who?S.who.n:'você';$('rt').innerHTML=x.days===0?`Hoje ${esc(sj)} completa <b>${x.age} anos</b>. 🎉`:`${cap(onDay(x.nb).slice(0,3))}<b>${onDay(x.nb).slice(3)}</b>, ${esc(sj)} faz <b>${x.age} anos</b>.`+lnote(x);
+  const sj=S.who?S.who.n:'você';$('rt').innerHTML=x.days===0?`Hoje ${esc(sj)} completa <b>${x.age} anos</b>.`:`${cap(onDay(x.nb).slice(0,3))}<b>${onDay(x.nb).slice(3)}</b>, ${esc(sj)} faz <b>${x.age} anos</b>.`+lnote(x);
   const by=S.b.getFullYear();
   $('fx').innerHTML=[['Signo',zodiac(S.b)],['Nasceu numa',S.b.toLocaleDateString('pt-BR',{weekday:'long'})],['Batimentos estimados','~'+comp(ms/6e4*70)],['Tempo dormindo (média)','~'+slp(ms)],
     ['Luas cheias vistas','~'+nf(Math.floor(ms/(29.530589*DAY)))],['Voltas ao redor do Sol',nf(a.y)],['Ano de nascimento',by+(isLeap(by)?' (bissexto)':' (comum)')],['Dias 29/02 vividos',nf(leapDays(S.b))]]
@@ -101,7 +102,7 @@ function marcos(){const b=S.b,t=sod(new Date()),y=b.getFullYear(),mo=b.getMonth(
     ['500 meses',addM(b,500)],['1 bilhão de segundos',new Date(+b+1e12)],['20.000 dias',new Date(y,mo,dd+2e4)],['30.000 dias',new Date(y,mo,dd+3e4)]];
   K.sort((a,b)=>a[1]-b[1]);let nx=false;
   $('mc').innerHTML=K.map((m,i)=>{const diff=Math.round((sod(m[1])-t)/DAY),isN=!nx&&diff>=0;if(isN)nx=true;
-    return `<div class="t f tilt rv${isN?' nx':''}" style="--i:${i}"><b>${m[0]}</b><span>${diff<0?'foi em '+dlong(m[1]):diff===0?'é hoje! 🎉':'em '+dlong(m[1])+` · faltam ${plural(diff,'dia','dias')}`}</span></div>`}).join('')}
+    return `<div class="t f tilt rv${isN?' nx':''}" style="--i:${i}"><b>${m[0]}</b><span>${diff<0?'foi em '+dlong(m[1]):diff===0?'é hoje!':'em '+dlong(m[1])+` · faltam ${plural(diff,'dia','dias')}`}</span></div>`}).join('')}
 
 /* ---------- outras pessoas ---------- */
 const RL={mae:['mãe','f'],mamae:['mãe','f'],pai:['pai','m'],papai:['pai','m'],irmao:['irmão','m'],irma:['irmã','f'],filho:['filho','m'],filha:['filha','f'],tio:['tio','m'],tia:['tia','f'],primo:['primo','m'],prima:['prima','f'],amigo:['amigo','m'],amiga:['amiga','f'],namorado:['namorado','m'],namorada:['namorada','f'],esposa:['esposa','f'],esposo:['esposo','m'],marido:['marido','m'],sogro:['sogro','m'],sogra:['sogra','f'],neto:['neto','m'],neta:['neta','f'],madrinha:['madrinha','f'],padrinho:['padrinho','m'],chefe:['chefe','m'],colega:['colega','m'],padrasto:['padrasto','m'],madrasta:['madrasta','f'],parceiro:['parceiro','m'],parceira:['parceira','f'],ficante:['ficante','m'],conhecido:['conhecido','m'],conhecida:['conhecida','f'],vizinho:['vizinho','m'],vizinha:['vizinha','f'],noivo:['noivo','m'],noiva:['noiva','f'],companheiro:['companheiro','m'],companheira:['companheira','f'],cunhado:['cunhado','m'],cunhada:['cunhada','f'],genro:['genro','m'],nora:['nora','f'],sobrinho:['sobrinho','m'],sobrinha:['sobrinha','f'],afilhado:['afilhado','m'],afilhada:['afilhada','f'],enteado:['enteado','m'],enteada:['enteada','f'],professor:['professor','m'],professora:['professora','f'],ex:['ex','m']};
@@ -118,11 +119,11 @@ function who(t,s){const m=s.match(RK);
   if(nm&&!NOT.test(norm(nm[1]))){const N=nm[1][0].toUpperCase()+nm[1].slice(1).toLowerCase();return{n:N,de:'de '+N}}
   if(/outra pessoa|outra idade|alguem|outra data/.test(s))return{n:'essa pessoa',de:'dessa pessoa'}}
 function other(s,x,ms){const w=S.who,V=esc(cap(w.n)),de=esc(w.de),wn=esc(w.n);
-  if(/anivers|proxim/.test(s))return bot(x.days===0?`É hoje! Parabéns para ${wn}! 🎉`:`O próximo aniversário ${de} é ${onDay(x.nb).slice(0,3)}<b>${onDay(x.nb).slice(3)}</b>. Faltam <b>${plural(x.days,'dia','dias')}</b> para ${wn} fazer <b>${x.age} anos</b>.${lnote(x)}`),1;
+  if(/anivers|proxim/.test(s))return bot(x.days===0?`É hoje! Parabéns para ${wn}!`:`O próximo aniversário ${de} é ${onDay(x.nb).slice(0,3)}<b>${onDay(x.nb).slice(3)}</b>. Faltam <b>${plural(x.days,'dia','dias')}</b> para ${wn} fazer <b>${x.age} anos</b>.${lnote(x)}`),1;
   if(/signo|zodiac|horoscopo/.test(s))return bot(`O signo ${de} é <b>${zodiac(S.b)}</b>.`),1;
   if(/nasc|semana em|dia em|que dia/.test(s))return bot(`${V} nasceu em <b>${long(S.b)}</b>.`),1;
-  if(/batim|coracao/.test(s))return bot(`Com 70 batidas por minuto, em média, o coração ${de} já bateu cerca de <b>${comp(ms/6e4*70)}</b> de vezes. 💓 É uma estimativa.`),1;
-  if(/sono|dorm/.test(s))return bot(`Dormindo um terço da vida, ${wn} já passou cerca de <b>${slp(ms)}</b> dormindo. 😴 É uma média aproximada.`),1;
+  if(/batim|coracao/.test(s))return bot(`Com 70 batidas por minuto, em média, o coração ${de} já bateu cerca de <b>${comp(ms/6e4*70)}</b> de vezes. É uma estimativa.`),1;
+  if(/sono|dorm/.test(s))return bot(`Dormindo um terço da vida, ${wn} já passou cerca de <b>${slp(ms)}</b> dormindo. É uma média aproximada.`),1;
   if(/segundo/.test(s))return bot(`${V} já viveu <b>${nf(Math.floor(ms/1e3))} segundos</b>.`),1;
   if(/minuto/.test(s))return bot(`${V} já viveu <b>${nf(Math.floor(ms/6e4))} minutos</b>.`),1;
   if(/hora/.test(s))return bot(`${V} já viveu <b>${nf(Math.floor(ms/36e5))} horas</b>.`),1;
@@ -134,18 +135,18 @@ function other(s,x,ms){const w=S.who,V=esc(cap(w.n)),de=esc(w.de),wn=esc(w.n);
 /* ---------- perguntas sobre o site (FAQ do chat) ---------- */
 const CMDS='Comandos disponíveis:<br><b>/limpar</b> recomeça a conversa<br><b>/faq</b> abre as perguntas frequentes<br><b>/sobre</b> abre a página Sobre<br><b>/inicio</b> volta ao início<br><b>/tema</b> troca entre claro e escuro<br><b>/3d</b> liga ou desliga as animações 3D<br><b>/ajuda</b> mostra esta lista';
 const FAQ=[
- [/privacidade|meus dados|\bdados\b|segur|salva|guarda|armazen|envia|rastrei|cookie/,()=>'Pode ficar tranquilo: <b>tudo é calculado no seu navegador</b>. Seu nome e sua data de nascimento não são enviados nem guardados em servidor nenhum. 🔒 O navegador só lembra o tema, o guia e se o 3D está ligado.'],
+ [/privacidade|meus dados|\bdados\b|segur|salva|guarda|armazen|envia|rastrei|cookie/,()=>'Pode ficar tranquilo: <b>tudo é calculado no seu navegador</b>. Seu nome e sua data de nascimento não são enviados nem guardados em servidor nenhum. O navegador só lembra o tema, o guia e se o 3D está ligado.'],
  [/como (e |o site |voce |voces )?(calcul|cont|funciona)|formula|de onde (vem|sai)|como sabe/,()=>'Anos, meses e dias saem do <b>calendário real</b>: conto os meses completos desde o nascimento e depois os dias que sobram. Semanas, dias e horas vêm do tempo total vivido, e minutos e segundos contam desde a <b>meia-noite do dia em que você nasceu</b>, no fuso do seu aparelho.'],
- [/celular|tablet|ipad|computador|\bpc\b|notebook|mobile|iphone|android|tela/,()=>'Funciono em <b>celular, tablet e computador</b>. 📱💻 No celular o menu fica embaixo, perto do polegar, e o chat abre em tela cheia nas outras páginas.'],
- [/\btema\b|modo (escuro|claro|noturno)|tela (escura|clara)/,()=>'Toque no botão de sol/lua no topo, ou digite <b>/tema</b>, para alternar entre claro e escuro. 🌗'],
- [/\b3d\b|animac|pesad|lento|lenta|travand|travou|bateria|leve/,()=>`As animações 3D estão <b>${FX.on?'ligadas':'desligadas'}</b>. Toque no botão <b>3D</b> no topo ou digite <b>/3d</b> para ${FX.on?'ativar o modo leve':'ligar de novo'}. 🍃`],
- [/quem (te )?(criou|fez|desenvolveu|programou)|criador|credito|autor|\bclaude\b|anthropic|inteligencia artificial|\bias\b|quem e o pablo/,()=>'O TempoVivo foi criado por <b>Pablo Santos</b>, com a ajuda do <b>Claude</b> (da Anthropic) e de outras IAs. 💜 Veja os créditos na página Sobre.'],
- [/\bfaq\b|duvidas|perguntas frequentes/,()=>{q=q.then(()=>nav('faq'));return 'Abrindo as perguntas frequentes pra você! ✨'}],
+ [/celular|tablet|ipad|computador|\bpc\b|notebook|mobile|iphone|android|tela/,()=>'Funciono em <b>celular, tablet e computador</b>. No celular o menu fica embaixo, perto do polegar, e o chat abre em tela cheia nas outras páginas.'],
+ [/\btema\b|modo (escuro|claro|noturno)|tela (escura|clara)/,()=>'Toque no botão de sol/lua no topo, ou digite <b>/tema</b>, para alternar entre claro e escuro.'],
+ [/\b3d\b|animac|pesad|lento|lenta|travand|travou|bateria|leve/,()=>`As animações 3D estão <b>${FX.on?'ligadas':'desligadas'}</b>. Toque no botão <b>3D</b> no topo ou digite <b>/3d</b> para ${FX.on?'ativar o modo leve':'ligar de novo'}.`],
+ [/quem (te )?(criou|fez|desenvolveu|programou)|criador|credito|autor|\bclaude\b|anthropic|inteligencia artificial|\bias\b|quem e o pablo/,()=>'O TempoVivo foi criado por <b>Pablo Santos</b>, com a ajuda do <b>Claude</b> (da Anthropic) e de outras IAs. Veja os créditos na página Sobre.'],
+ [/\bfaq\b|duvidas|perguntas frequentes/,()=>{q=q.then(()=>nav('faq'));return 'Abrindo as perguntas frequentes pra você!'}],
  [/comando/,()=>CMDS],
- [/exat|precis[aã]o|estimativ/,()=>'Idade, meses, semanas, dias e horas são <b>exatos</b> pelo calendário. Já batimentos (70 por minuto) e sono (um terço da vida) são <b>estimativas</b> com médias de adultos. 😉'],
+ [/exat|precis[aã]o|estimativ/,()=>'Idade, meses, semanas, dias e horas são <b>exatos</b> pelo calendário. Já batimentos (70 por minuto) e sono (um terço da vida) são <b>estimativas</b> com médias de adultos.'],
  [/1900|data minima|muito antiga/,()=>'Aceito datas de <b>1900</b> até hoje. É um limite de segurança para evitar datas digitadas por engano.'],
- [/29 de fevereiro|29\/02|bissext/,()=>'Quem nasceu em <b>29 de fevereiro</b> comemora em 1º de março nos anos comuns, e eu aviso isso. Depois de calcular, pergunte “anos bissextos” para ver quantos 29/02 você já viveu. 🍀',1],
- [/outra pessoa|outra idade|idade d[aoe] (minha|meu)/,()=>'Dá sim! Depois de calcular a sua idade, escreva algo como “e a da minha mãe?” e eu peço a nova data. 😊',1]];
+ [/29 de fevereiro|29\/02|bissext/,()=>'Quem nasceu em <b>29 de fevereiro</b> comemora em 1º de março nos anos comuns, e eu aviso isso. Depois de calcular, pergunte “anos bissextos” para ver quantos 29/02 você já viveu.',1],
+ [/outra pessoa|outra idade|idade d[aoe] (minha|meu)/,()=>'Dá sim! Depois de calcular a sua idade, escreva algo como “e a da minha mãe?” e eu peço a nova data.',1]];
 function faq(s,pre){for(const [re,f,late] of FAQ)if((!pre||!late)&&re.test(s))return f();return null}
 const QUESTION=/\?|^(como|o que|oque|qual|quais|quem|por ?que|pq|onde|quando|posso|da pra|tem como|funciona|e seguro|voce)\b/;
 const GREET=/^(oi+|ola|opa|e ai|eai|hey|hello|hi|bom dia|boa tarde|boa noite|salve|fala)( (vivi|mike|tudo bem|td bem))?[!.,? ]*$/;
@@ -163,7 +164,7 @@ const MENU=['Ver meus números','Próximo aniversário','Signo','Dia em que nasc
 
 function start(){S.step=0;S.name='';S.b=null;S.who=S.me=S.pend=S.nw=null;gen++;q=Promise.resolve();stopTick();M.innerHTML='';$('qr').innerHTML='';$('res').hidden=true;odoLen=-1;
   $('rb').textContent='?';$('rs').textContent='dias até o próximo aniversário';$('pg').style.strokeDashoffset=C;$('rt').textContent='Conte sua data de nascimento para a contagem começar.';
-  setIn('text','Seu nome… ou /ajuda');bot(AG[S.ag].hi+' 👋 Vou te ajudar a descobrir quanto tempo você já viveu.');bot(P().name,900)}
+  setIn('text','Seu nome… ou /ajuda');bot(AG[S.ag].hi+'. Vou te ajudar a descobrir quanto tempo você já viveu.');bot(P().name,900)}
 const LIM=()=>S.step===0?80:S.step===1?10:240;
 const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 function setIn(type,ph){const i=$('in');i.type=type;i.placeholder=ph;i.value='';i.maxLength=type==='date'?10:LIM();cnt();if(type==='date'){i.max=today();i.min='1900-01-01'}else{i.removeAttribute('max');i.removeAttribute('min')}}
@@ -180,38 +181,38 @@ function cmd(c){const w=c.split(/\s+/)[0];
   if(/^(limpar|recomecar|reiniciar|reset|novo)$/.test(w))return start();
   user('/'+c);
   const pg={faq:'faq',dicas:'faq',duvidas:'faq',ajuda2:'faq',sobre:'sobre',creditos:'sobre',inicio:'inicio',home:'inicio'}[w];
-  if(pg){bot('Abrindo '+{faq:'as perguntas frequentes',sobre:'a página Sobre',inicio:'o início'}[pg]+'! ✨');q=q.then(()=>nav(pg));return}
-  if(w==='tema'){toggleTheme();return bot('Pronto, tema trocado! 🎨')}
-  if(w==='3d'||w==='leve'){const v=w==='leve'?false:!FX.on;set3d(v);return bot(v?'Animações 3D ligadas! ✨':'Modo leve ativado: animações 3D desligadas. 🍃')}
+  if(pg){bot('Abrindo '+{faq:'as perguntas frequentes',sobre:'a página Sobre',inicio:'o início'}[pg]+'!');q=q.then(()=>nav(pg));return}
+  if(w==='tema'){toggleTheme();return bot('Pronto, tema trocado!')}
+  if(w==='3d'||w==='leve'){const v=w==='leve'?false:!FX.on;set3d(v);return bot(v?'Animações 3D ligadas!':'Modo leve ativado: animações 3D desligadas.')}
   bot(w==='ajuda'?CMDS:'Não conheço esse comando. '+CMDS)}
 
 function say(txt){try{say0(txt)}catch(e){fail(e)}}
 function say0(txt){txt=clean(txt);if(busy>=3){shake($('in'));return}if(flood()){shake($('in'));warn(P().slow);return}
   if(txt.length>LIM()&&!(S.step===1&&txt.length<=80)){shake($('in'));warn('Muito longo! O limite aqui é de '+LIM()+' caracteres.');return}
-  if(!txt){shake($('in'));if(S.step<2)bot(S.step===1?'Escolha uma data de nascimento no campo, por favor. 📅':'Me diga seu nome primeiro. 🙂');return}
-  if(BAD.test(txt)){shake($('in'));bot('Por segurança, não aceito códigos nem links aqui. 🙂 Escreva só texto normal.');return}
+  if(!txt){shake($('in'));if(S.step<2)bot(S.step===1?'Escolha uma data de nascimento no campo, por favor.':'Me diga seu nome primeiro.');return}
+  if(BAD.test(txt)){shake($('in'));bot('Por segurança, não aceito códigos nem links aqui. Escreva só texto normal.');return}
   if(txt[0]==='/')return cmd(norm(txt.slice(1)).trim());
   const s=norm(txt);
   if(S.step===0){user(txt);
-    if(GREET.test(s)){bot(`Oi! 😊 ${P().name}`);return}
-    if(QUESTION.test(s)){const a=faq(s);bot(a||'Boa pergunta! Já já eu respondo.');bot('Mas antes, como posso te chamar? 🙂',800);return}
+    if(GREET.test(s)){bot(`Oi! ${P().name}`);return}
+    if(QUESTION.test(s)){const a=faq(s);bot(a||'Boa pergunta! Já já eu respondo.');bot('Mas antes, como posso te chamar?',800);return}
     let nm=txt.replace(/^(meu nome (é|e)|me chamo|eu sou( o| a)?|sou( o| a)?|pode me chamar de|me chama de|chama de)\s+/i,'');
     nm=nm.replace(/[^\p{L}\p{M}' .\-]/gu,'').replace(/\s+/g,' ').trim().slice(0,40);
-    if(!/\p{L}/u.test(nm)){shake($('in'));return bot('Hmm, não consegui ler isso como um nome. Pode digitar de novo, só com letras? 🙂')}
+    if(!/\p{L}/u.test(nm)){shake($('in'));return bot('Hmm, não consegui ler isso como um nome. Pode digitar de novo, só com letras?')}
     nm=nm.split(' ').map(p=>/^(da|de|do|das|dos|e)$/i.test(p)?p.toLowerCase():p[0].toUpperCase()+p.slice(1)).join(' ');
     S.name=nm;S.step=1;setIn('date','');bot(P().nice(esc(S.name)));bot(P().askdate,800);chips([]);return}
   if(S.step===1){
     if(/cancel|voltar/.test(s)&&S.me){user(txt);S.nw=null;S.step=2;setIn('text',PH());bot(P().keep);return chips(MENU)}
     const d=parseDate(txt);
-    if(!d&&!/\d/.test(txt)){user(txt);const a=faq(s);if(a){bot(a);bot('Agora me passa a data de nascimento'+(S.nw?' '+esc(S.nw.de):'')+', por favor. 📅',800);return}shake($('in'));return bot('Não consegui entender essa data. Use o seletor ou escreva assim: 25/12/1990. 📅')}
-    if(!d||d>new Date()||d.getFullYear()<1900){shake($('in'));user(txt);bot(!d?(lerr(txt)||'Não consegui entender essa data. Use o seletor ou escreva assim: 25/12/1990. 📅'):d>new Date()?'Essa data está no futuro, e eu ainda não viajo no tempo! 😄 Escolha uma data de hoje para trás.':'Essa data é muito antiga. Escolha uma data a partir de 1900, por favor.');return}
+    if(!d&&!/\d/.test(txt)){user(txt);const a=faq(s);if(a){bot(a);bot('Agora me passa a data de nascimento'+(S.nw?' '+esc(S.nw.de):'')+', por favor.',800);return}shake($('in'));return bot('Não consegui entender essa data. Use o seletor ou escreva assim: 25/12/1990.')}
+    if(!d||d>new Date()||d.getFullYear()<1900){shake($('in'));user(txt);bot(!d?(lerr(txt)||'Não consegui entender essa data. Use o seletor ou escreva assim: 25/12/1990.'):d>new Date()?'Essa data está no futuro, e eu ainda não viajo no tempo! Escolha uma data de hoje para trás.':'Essa data é muito antiga. Escolha uma data a partir de 1900, por favor.');return}
     user(d.toLocaleDateString('pt-BR'));S.b=d;S.step=2;if(S.nw){S.who=S.nw;S.nw=null}else{S.who=null;S.me={b:d,name:S.name}}setIn('text',PH());
     const a=ymd(d,new Date()),x=nextBd();
     bot(S.who?P().doneW(esc(cap(S.who.n)),agetxt()):P().done(esc(S.name),agetxt()),900);
     q=q.then(()=>reveal());
-    bot(x.days===0&&d<sod(new Date())?(S.who?`Hoje é aniversário ${esc(S.who.de)}! 🎉🎂`:'Hoje é seu aniversário! 🎉🎂 Parabéns!'):+d===+sod(new Date())?'Nasceu hoje! Bem-vindo ao mundo! 🍼':a.y<18?P().age[0]:a.y<40?P().age[1]:a.y<65?P().age[2]:P().age[3]);
+    bot(x.days===0&&d<sod(new Date())?(S.who?`Hoje é aniversário ${esc(S.who.de)}!`:'Hoje é seu aniversário! Parabéns!'):+d===+sod(new Date())?'Nasceu hoje! Bem-vindo ao mundo!':a.y<18?P().age[0]:a.y<40?P().age[1]:a.y<65?P().age[2]:P().age[3]);
     if(d.getMonth()===1&&d.getDate()===29)bot(P().leap29);
-    if(cur!=='home')bot('Seus números ficam na página Início. Toque em “Ver meus números” para ver. 👀');
+    if(cur!=='home')bot('Seus números ficam na página Início. Toque em “Ver meus números” para ver.');
     bot(P().more);chips(MENU);return}
   user(txt);reply(txt,s)}
 
@@ -222,31 +223,31 @@ function reply(t,s){if(!S.b)return start();const x=nextBd(),ms=Date.now()-S.b,n=
     if(neg){S.pend=null;bot(P().keep);return chips(MENU)}
     if(pos){S.nw=S.pend;S.pend=null;S.step=1;setIn('date','');bot(`Combinado! Qual é a data de nascimento ${esc(S.nw.de)}?`);return chips(['Cancelar'])}
     bot('Só para confirmar: você quer mesmo calcular a idade de outra pessoa? Responda sim ou não.');return chips(['Sim, quero calcular','Não, continuar como está'])}
-  if(w){S.pend=w;bot(`Entendi! Você quer calcular a idade ${esc(w.de)}? 🤔`);bot('Isso começa um novo cálculo com outra data de nascimento, e os números da tela vão mudar. Posso continuar?',950);return chips(['Sim, quero calcular','Não, continuar como está'])}
+  if(w){S.pend=w;bot(`Entendi! Você quer calcular a idade ${esc(w.de)}?`);bot('Isso começa um novo cálculo com outra data de nascimento, e os números da tela vão mudar. Posso continuar?',950);return chips(['Sim, quero calcular','Não, continuar como está'])}
   if(S.who&&S.me&&/voltar.*(minha|meu|mim)|minha idade|eu mesm|^(e )?(a|o) (minha|meu)\??$/.test(s.trim())){S.who=null;S.b=S.me.b;bot(P().back(n));q=q.then(()=>reveal());return chips(MENU)}
-  if(/ver (meus|os) numeros|ver numeros|meus numeros/.test(s)){bot(S.who?'Mostrando os números '+esc(S.who.de)+'! 👇':'Aqui estão seus números! 👇',400);q=q.then(()=>showRes());return}
-  if(/bissext/.test(s)){const lp=leapDays(S.b);return bot(`Desde ${S.who?'o nascimento '+esc(S.who.de):'que você nasceu'}, já passaram <b>${plural(lp,'dia 29 de fevereiro','dias 29 de fevereiro')}</b>. O próximo ano bissexto é <b>${nextLeap()}</b>. 🗓️`)}
+  if(/ver (meus|os) numeros|ver numeros|meus numeros/.test(s)){bot(S.who?'Mostrando os números '+esc(S.who.de)+'!':'Aqui estão seus números!',400);q=q.then(()=>showRes());return}
+  if(/bissext/.test(s)){const lp=leapDays(S.b);return bot(`Desde ${S.who?'o nascimento '+esc(S.who.de):'que você nasceu'}, já passaram <b>${plural(lp,'dia 29 de fevereiro','dias 29 de fevereiro')}</b>. O próximo ano bissexto é <b>${nextLeap()}</b>.`)}
   if(/^marcos?$|marcos|10\.?000 dias|bilhao de segundos/.test(s)){const el=[...document.querySelectorAll('#mc .t')],nx=el.find(e=>e.classList.contains('nx'));
-    bot(nx?`O próximo marco é <b>${esc(nx.querySelector('b').textContent)}</b>: ${esc(nx.querySelector('span').textContent)}. 🎯 A lista completa está na página Início.`:'Todos os marcos da lista já passaram. Que história! 🎉');return}
+    bot(nx?`O próximo marco é <b>${esc(nx.querySelector('b').textContent)}</b>: ${esc(nx.querySelector('span').textContent)}. A lista completa está na página Início.`:'Todos os marcos da lista já passaram. Que história!');return}
   const pre=faq(s,1);if(pre)return bot(pre);
   if(S.who&&other(s,x,ms))return;
   if(/recome|reinic|limpar/.test(s))return start();
-  if(/anivers|proxim/.test(s))return bot(x.days===0?'É hoje! Parabéns! 🎉':`Seu próximo aniversário é ${onDay(x.nb).slice(0,3)}<b>${onDay(x.nb).slice(3)}</b>. Faltam <b>${plural(x.days,'dia','dias')}</b> para você fazer <b>${x.age} anos</b>.${lnote(x)}`);
+  if(/anivers|proxim/.test(s))return bot(x.days===0?'É hoje! Parabéns!':`Seu próximo aniversário é ${onDay(x.nb).slice(0,3)}<b>${onDay(x.nb).slice(3)}</b>. Faltam <b>${plural(x.days,'dia','dias')}</b> para você fazer <b>${x.age} anos</b>.${lnote(x)}`);
   if(/signo|zodiac|horoscopo/.test(s))return bot(`Seu signo é <b>${zodiac(S.b)}</b>.`);
   if(/nasci|semana em|dia em|que dia/.test(s))return bot(`Você nasceu em <b>${long(S.b)}</b>.`);
-  if(/batim|coracao/.test(s))return bot(`Com uma média de 70 batidas por minuto, seu coração já bateu cerca de <b>${comp(ms/6e4*70)}</b> de vezes. 💓 É uma estimativa, claro.`);
-  if(/sono|dorm/.test(s))return bot(`Dormindo um terço da vida, você já passou cerca de <b>${slp(ms)}</b> dormindo. 😴 É uma média aproximada.`);
+  if(/batim|coracao/.test(s))return bot(`Com uma média de 70 batidas por minuto, seu coração já bateu cerca de <b>${comp(ms/6e4*70)}</b> de vezes. É uma estimativa, claro.`);
+  if(/sono|dorm/.test(s))return bot(`Dormindo um terço da vida, você já passou cerca de <b>${slp(ms)}</b> dormindo. É uma média aproximada.`);
   if(/segundo/.test(s))return bot(`Você já viveu <b>${nf(Math.floor(ms/1e3))} segundos</b>. E mais um acabou de passar!`);
   if(/minuto/.test(s))return bot(`São <b>${nf(Math.floor(ms/6e4))} minutos</b> de vida até agora.`);
   if(/hora/.test(s))return bot(`São <b>${nf(Math.floor(ms/36e5))} horas</b> vividas.`);
   if(/semana/.test(s))return bot(`Você viveu <b>${nf(Math.floor(ms/7/DAY))} semanas</b>.`);
   if(/\bdias?\b/.test(s))return bot(`Já são <b>${nf(Math.floor(ms/DAY))} dias</b> de vida.`);
   if(/\bmes|meses/.test(s))return bot(`Você já completou <b>${nf(ymd(S.b,new Date()).k)} meses</b>.`);
-  if(/lua/.test(s))return bot(`Você já viu cerca de <b>${nf(Math.floor(ms/(29.530589*DAY)))} luas cheias</b>. 🌕`);
+  if(/lua/.test(s))return bot(`Você já viu cerca de <b>${nf(Math.floor(ms/(29.530589*DAY)))} luas cheias</b>.`);
   if(/idade|quantos anos/.test(s))return bot(`Você tem <b>${agetxt()}</b>.`);
   if(/obrigad|valeu|legal|top|massa|incrivel|show|demais/.test(s))return bot(P().thanks(n));
   if(GREET.test(s)||/\b(oi|ola|e ai|opa|bom dia|boa tarde|boa noite)\b/.test(s))return bot(P().hi(n)),chips(MENU);
-  if(/quem e voce|quem e (a vivi|o mike)|vivi|mike/.test(s))return bot(`Sou ${AG[S.ag].a}, ${AG[S.ag].art} que mora neste site e adora contar o tempo. ⏳`);
+  if(/quem e voce|quem e (a vivi|o mike)|vivi|mike/.test(s))return bot(`Sou ${AG[S.ag].a}, ${AG[S.ag].art} que mora neste site e adora contar o tempo.`);
   const late=faq(s);if(late)return bot(late);
   if(/sobre|ajuda|\?/.test(s))return bot(P().help),chips(MENU);
   bot(P().unk),chips(MENU)}
@@ -272,7 +273,7 @@ $('send').onclick=()=>{const i=$('in'),v=i.value;i.value='';say(v);cnt()};
 $('in').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('send').click()}};
 let lastAg=0;$('swap').onclick=()=>{const n=Date.now();if(n-lastAg<500)return;lastAg=n;S.ag=S.ag==='vivi'?'mike':'vivi';store.set('tv-agent',S.ag);applyAg();start()};
 function toggleTheme(){const r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;store.set('tv-theme',t);
-  document.querySelector('meta[name=theme-color]').content=t==='light'?'#eef1fb':'#04050d';FX.redraw()}
+  document.querySelector('meta[name=theme-color]').content=t==='light'?'#f5f6fa':'#06080f';FX.redraw()}
 $('tg').onclick=toggleTheme;
 function set3d(v){FX.set(v);$('fx3d').setAttribute('aria-pressed',String(FX.on));$('fx3d').title=FX.on?'Desligar as animações 3D (modo leve)':'Ligar as animações 3D'}
 $('fx3d').onclick=()=>set3d(!FX.on);
